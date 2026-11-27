@@ -1,0 +1,89 @@
+{
+  "features_used": [
+    "Admission grade",
+    "Age at enrollment",
+    "Curricular units 1st sem (approved)",
+    "Curricular units 1st sem (grade)",
+    "Curricular units 2nd sem (approved)",
+    "Curricular units 2nd sem (grade)"
+  ],
+  "total_records": 4424,
+  "pca_explained_variance_pct": [
+    55.26,
+    16.73
+  ],
+  "recommended_k_by_silhouette": 2,
+  "k_evaluations": [
+    {
+      "k": 2,
+      "inertia": 14744.62,
+      "silhouette_score": 0.5199,
+      "davies_bouldin_index": 0.8301,
+      "calinski_harabasz_index": 3538.71,
+      "seed_stability_ari": 1.0,
+      "gmm_silhouette_score": 0.5201,
+      "gmm_bic": 41544.12
+    },
+    {
+      "k": 3,
+      "inertia": 12259.97,
+      "silhouette_score": 0.4349,
+      "davies_bouldin_index": 1.3128,
+      "calinski_harabasz_index": 2575.46,
+      "seed_stability_ari": 0.9952,
+      "gmm_silhouette_score": 0.3216,
+      "gmm_bic": 16073.78
+    },
+    {
+      "k": 4,
+      "inertia": 10427.11,
+      "silhouette_score": 0.2848,
+      "davies_bouldin_index": 1.1933,
+      "calinski_harabasz_index": 2277.31,
+      "seed_stability_ari": 0.9959,
+      "gmm_silhouette_score": 0.2869,
+      "gmm_bic": 14479.57
+    },
+    {
+      "k": 5,
+      "inertia": 8946.69,
+      "silhouette_score": 0.2892,
+      "davies_bouldin_index": 1.0966,
+      "calinski_harabasz_index": 2172.96,
+      "seed_stability_ari": 0.9907,
+      "gmm_silhouette_score": 0.14,
+      "gmm_bic": 10106.84
+    },
+    {
+      "k": 6,
+      "inertia": 7991.6,
+      "silhouette_score": 0.2877,
+      "davies_bouldin_index": 1.1426,
+      "calinski_harabasz_index": 2051.27,
+      "seed_stability_ari": 0.9772,
+      "gmm_silhouette_score": 0.1557,
+      "gmm_bic": -39.2
+    },
+    {
+      "k": 7,
+      "inertia": 7222.44,
+      "silhouette_score": 0.2763,
+      "davies_bouldin_index": 1.1287,
+      "calinski_harabasz_index": 1969.43,
+      "seed_stability_ari": 0.9329,
+      "gmm_silhouette_score": 0.1674,
+      "gmm_bic": -5596.06
+    },
+    {
+      "k": 8,
+      "inertia": 6508.31,
+      "silhouette_score": 0.2755,
+      "davies_bouldin_index": 1.1047,
+      "calinski_harabasz_index": 1942.08,
+      "seed_stability_ari": 0.872,
+      "gmm_silhouette_score": 0.158,
+      "gmm_bic": -5836.97
+    }
+  ],
+  "methodology_note": "Unsupervised clustering uses strictly academic/enrollment inputs without Target labels. Target cross-tabulation is strictly post-hoc."
+}

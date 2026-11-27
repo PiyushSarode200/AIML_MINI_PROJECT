@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+.pytest_cache/
+
+# Environment & Local Database
+.env
+backend/.env
+frontend/.env
+backend/instance/*.db
+backend/instance/*.db-*
+backend/instance/backups/
+.coverage
+*.cover
+htmlcov/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Runtime Uploads, Scratch ARFF & Portable OS JRE (System Java 17 / Docker / CI used instead)
+dataset/uploads/*
+!dataset/uploads/.gitkeep
+dataset/arff/query*.arff
+backend/lib/jre/
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

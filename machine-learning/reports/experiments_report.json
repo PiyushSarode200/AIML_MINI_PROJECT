@@ -1,0 +1,1148 @@
+{
+  "ablations": {
+    "feature_engineering_ablation": {
+      "raw_36_features": {
+        "LogisticRegression": {
+          "cv_accuracy_mean": 77.76,
+          "cv_accuracy_std": 0.86,
+          "cv_macro_f1_mean": 70.3,
+          "cv_macro_f1_std": 1.43,
+          "cv_balanced_acc_mean": 69.31
+        },
+        "RandomForest": {
+          "cv_accuracy_mean": 77.28,
+          "cv_accuracy_std": 0.94,
+          "cv_macro_f1_mean": 68.49,
+          "cv_macro_f1_std": 1.27,
+          "cv_balanced_acc_mean": 67.45
+        },
+        "HistGradientBoosting": {
+          "cv_accuracy_mean": 77.62,
+          "cv_accuracy_std": 0.97,
+          "cv_macro_f1_mean": 70.67,
+          "cv_macro_f1_std": 1.48,
+          "cv_balanced_acc_mean": 69.78
+        }
+      },
+      "with_engineered_features": {
+        "LogisticRegression": {
+          "cv_accuracy_mean": 78.02,
+          "cv_accuracy_std": 0.72,
+          "cv_macro_f1_mean": 71.2,
+          "cv_macro_f1_std": 1.5,
+          "cv_balanced_acc_mean": 70.28
+        },
+        "RandomForest": {
+          "cv_accuracy_mean": 76.91,
+          "cv_accuracy_std": 0.8,
+          "cv_macro_f1_mean": 68.66,
+          "cv_macro_f1_std": 1.42,
+          "cv_balanced_acc_mean": 67.9
+        },
+        "HistGradientBoosting": {
+          "cv_accuracy_mean": 78.02,
+          "cv_accuracy_std": 1.31,
+          "cv_macro_f1_mean": 71.24,
+          "cv_macro_f1_std": 2.06,
+          "cv_balanced_acc_mean": 70.43
+        }
+      }
+    },
+    "class_imbalance_ablation": {
+      "unweighted": {
+        "RandomForest": {
+          "cv_accuracy": 76.91,
+          "cv_macro_f1": 68.66,
+          "cv_balanced_acc": 67.9
+        },
+        "LogisticRegression": {
+          "cv_accuracy": 78.02,
+          "cv_macro_f1": 71.2,
+          "cv_balanced_acc": 70.28
+        }
+      },
+      "balanced_weights": {
+        "RandomForest": {
+          "cv_accuracy": 77.48,
+          "cv_macro_f1": 69.7,
+          "cv_balanced_acc": 68.67
+        },
+        "LogisticRegression": {
+          "cv_accuracy": 75.59,
+          "cv_macro_f1": 71.63,
+          "cv_balanced_acc": 72.52
+        }
+      }
+    },
+    "sensitive_feature_ablation": {
+      "with_sensitive_features": {
+        "feature_count": 36,
+        "cv_accuracy": 78.02,
+        "cv_macro_f1": 71.24,
+        "cv_balanced_acc": 70.43
+      },
+      "without_sensitive_features": {
+        "feature_count": 26,
+        "cv_accuracy": 77.03,
+        "cv_macro_f1": 69.91,
+        "cv_balanced_acc": 69.21
+      }
+    }
+  },
+  "checkpoint_diagnostics": {
+    "admission": {
+      "checkpoint": "admission",
+      "checkpoint_label": "Stage A: Admission / Enrollment",
+      "recommended_model_key": "random_forest",
+      "recommended_model_name": "Random Forest",
+      "selection_criterion": "Highest 5-fold Stratified CV Macro-F1 (selected strictly without viewing holdout test labels)",
+      "calibration_comparison": {
+        "uncalibrated_brier": 0.153,
+        "sigmoid_calibrated_brier": 0.1517,
+        "selected_calibration": "sigmoid"
+      },
+      "threshold_tradeoffs": [
+        {
+          "threshold": 0.2,
+          "flagged_pct": 55.71,
+          "flagged_count": 493,
+          "dropout_recall": 82.75,
+          "dropout_precision": 47.67,
+          "dropout_f1": 60.49,
+          "missed_dropouts": 49
+        },
+        {
+          "threshold": 0.25,
+          "flagged_pct": 48.36,
+          "flagged_count": 428,
+          "dropout_recall": 77.82,
+          "dropout_precision": 51.64,
+          "dropout_f1": 62.08,
+          "missed_dropouts": 63
+        },
+        {
+          "threshold": 0.3,
+          "flagged_pct": 40.68,
+          "flagged_count": 360,
+          "dropout_recall": 71.13,
+          "dropout_precision": 56.11,
+          "dropout_f1": 62.73,
+          "missed_dropouts": 82
+        },
+        {
+          "threshold": 0.35,
+          "flagged_pct": 34.69,
+          "flagged_count": 307,
+          "dropout_recall": 66.2,
+          "dropout_precision": 61.24,
+          "dropout_f1": 63.62,
+          "missed_dropouts": 96
+        },
+        {
+          "threshold": 0.4,
+          "flagged_pct": 29.94,
+          "flagged_count": 265,
+          "dropout_recall": 59.51,
+          "dropout_precision": 63.77,
+          "dropout_f1": 61.57,
+          "missed_dropouts": 115
+        },
+        {
+          "threshold": 0.45,
+          "flagged_pct": 25.65,
+          "flagged_count": 227,
+          "dropout_recall": 54.58,
+          "dropout_precision": 68.28,
+          "dropout_f1": 60.67,
+          "missed_dropouts": 129
+        },
+        {
+          "threshold": 0.5,
+          "flagged_pct": 21.02,
+          "flagged_count": 186,
+          "dropout_recall": 48.59,
+          "dropout_precision": 74.19,
+          "dropout_f1": 58.72,
+          "missed_dropouts": 146
+        },
+        {
+          "threshold": 0.55,
+          "flagged_pct": 18.19,
+          "flagged_count": 161,
+          "dropout_recall": 44.37,
+          "dropout_precision": 78.26,
+          "dropout_f1": 56.63,
+          "missed_dropouts": 158
+        },
+        {
+          "threshold": 0.6,
+          "flagged_pct": 15.93,
+          "flagged_count": 141,
+          "dropout_recall": 41.2,
+          "dropout_precision": 82.98,
+          "dropout_f1": 55.06,
+          "missed_dropouts": 167
+        },
+        {
+          "threshold": 0.65,
+          "flagged_pct": 14.01,
+          "flagged_count": 124,
+          "dropout_recall": 38.03,
+          "dropout_precision": 87.1,
+          "dropout_f1": 52.94,
+          "missed_dropouts": 176
+        }
+      ],
+      "recommended_thresholds": {
+        "moderate_risk": 0.3,
+        "high_risk": 0.5
+      },
+      "subgroup_fairness": {
+        "Gender": {
+          "Female (0)": {
+            "count": 570,
+            "actual_dropout_rate": 24.39,
+            "accuracy": 63.33,
+            "macro_f1": 54.22,
+            "dropout_recall": 56.83,
+            "dropout_precision": 55.63,
+            "dropout_fpr": 14.62
+          },
+          "Male (1)": {
+            "count": 315,
+            "actual_dropout_rate": 46.03,
+            "accuracy": 57.14,
+            "macro_f1": 53.76,
+            "dropout_recall": 66.9,
+            "dropout_precision": 69.29,
+            "dropout_fpr": 25.29
+          }
+        },
+        "Scholarship holder": {
+          "Non-Scholar (0)": {
+            "count": 680,
+            "actual_dropout_rate": 38.97,
+            "accuracy": 56.62,
+            "macro_f1": 53.63,
+            "dropout_recall": 64.91,
+            "dropout_precision": 63.7,
+            "dropout_fpr": 23.61
+          },
+          "Scholar (1)": {
+            "count": 205,
+            "actual_dropout_rate": 9.27,
+            "accuracy": 76.1,
+            "macro_f1": 41.64,
+            "dropout_recall": 21.05,
+            "dropout_precision": 33.33,
+            "dropout_fpr": 4.3
+          }
+        },
+        "International": {
+          "Domestic (0)": {
+            "count": 861,
+            "actual_dropout_rate": 31.94,
+            "accuracy": 61.56,
+            "macro_f1": 55.91,
+            "dropout_recall": 62.55,
+            "dropout_precision": 62.55,
+            "dropout_fpr": 17.58
+          },
+          "International (1)": {
+            "count": 24,
+            "actual_dropout_rate": 37.5,
+            "accuracy": 45.83,
+            "macro_f1": 45.15,
+            "dropout_recall": 44.44,
+            "dropout_precision": 57.14,
+            "dropout_fpr": 20.0
+          }
+        },
+        "Age Bracket": {
+          "Traditional (<=21)": {
+            "count": 557,
+            "actual_dropout_rate": 22.62,
+            "accuracy": 62.12,
+            "macro_f1": 52.4,
+            "dropout_recall": 34.92,
+            "dropout_precision": 64.71,
+            "dropout_fpr": 5.57
+          },
+          "Mature (>21)": {
+            "count": 328,
+            "actual_dropout_rate": 48.17,
+            "accuracy": 59.45,
+            "macro_f1": 50.75,
+            "dropout_recall": 83.54,
+            "dropout_precision": 61.68,
+            "dropout_fpr": 48.24
+          }
+        }
+      },
+      "error_analysis": {
+        "total_test_samples": 885,
+        "total_errors": 344,
+        "error_rate_pct": 38.87,
+        "confusion_transitions": [
+          {
+            "transition": "Graduate -> Dropout",
+            "count": 69,
+            "share_of_errors_pct": 20.06
+          },
+          {
+            "transition": "Enrolled -> Graduate",
+            "count": 66,
+            "share_of_errors_pct": 19.19
+          },
+          {
+            "transition": "Graduate -> Enrolled",
+            "count": 64,
+            "share_of_errors_pct": 18.6
+          },
+          {
+            "transition": "Dropout -> Graduate",
+            "count": 60,
+            "share_of_errors_pct": 17.44
+          },
+          {
+            "transition": "Dropout -> Enrolled",
+            "count": 48,
+            "share_of_errors_pct": 13.95
+          },
+          {
+            "transition": "Enrolled -> Dropout",
+            "count": 37,
+            "share_of_errors_pct": 10.76
+          }
+        ],
+        "dropout_false_negatives_count": 108,
+        "dropout_false_negative_profile": {
+          "Admission grade": {
+            "missed_dropout_mean": 126.71,
+            "detected_dropout_mean": 124.84
+          },
+          "Age at enrollment": {
+            "missed_dropout_mean": 21.92,
+            "detected_dropout_mean": 28.63
+          },
+          "Tuition fees up to date": {
+            "missed_dropout_mean": 0.99,
+            "detected_dropout_mean": 0.48
+          }
+        }
+      },
+      "permutation_importance": [
+        {
+          "feature": "Tuition fees up to date",
+          "importance_mean": 0.04556,
+          "importance_std": 0.00378
+        },
+        {
+          "feature": "Course",
+          "importance_mean": 0.03616,
+          "importance_std": 0.0024
+        },
+        {
+          "feature": "Age at enrollment",
+          "importance_mean": 0.02608,
+          "importance_std": 0.00941
+        },
+        {
+          "feature": "Admission grade",
+          "importance_mean": 0.01789,
+          "importance_std": 0.00533
+        },
+        {
+          "feature": "Debtor",
+          "importance_mean": 0.01764,
+          "importance_std": 0.00543
+        },
+        {
+          "feature": "Scholarship holder",
+          "importance_mean": 0.01718,
+          "importance_std": 0.00344
+        },
+        {
+          "feature": "Mother's occupation",
+          "importance_mean": 0.01709,
+          "importance_std": 0.00608
+        },
+        {
+          "feature": "GDP",
+          "importance_mean": 0.01531,
+          "importance_std": 0.00218
+        },
+        {
+          "feature": "Inflation rate",
+          "importance_mean": 0.01415,
+          "importance_std": 0.00557
+        },
+        {
+          "feature": "Previous qualification (grade)",
+          "importance_mean": 0.01248,
+          "importance_std": 0.00582
+        },
+        {
+          "feature": "Unemployment rate",
+          "importance_mean": 0.01167,
+          "importance_std": 0.00337
+        },
+        {
+          "feature": "Application order",
+          "importance_mean": 0.0067,
+          "importance_std": 0.00361
+        },
+        {
+          "feature": "Mother's qualification",
+          "importance_mean": 0.00636,
+          "importance_std": 0.00397
+        },
+        {
+          "feature": "Father's occupation",
+          "importance_mean": 0.00626,
+          "importance_std": 0.00487
+        },
+        {
+          "feature": "Father's qualification",
+          "importance_mean": 0.00411,
+          "importance_std": 0.00656
+        },
+        {
+          "feature": "Gender",
+          "importance_mean": 0.00344,
+          "importance_std": 0.00359
+        },
+        {
+          "feature": "Previous qualification",
+          "importance_mean": 0.00239,
+          "importance_std": 0.00411
+        },
+        {
+          "feature": "Daytime/evening attendance",
+          "importance_mean": 0.00145,
+          "importance_std": 0.00216
+        },
+        {
+          "feature": "Nacionality",
+          "importance_mean": 0.00033,
+          "importance_std": 0.00073
+        },
+        {
+          "feature": "International",
+          "importance_mean": 0.00031,
+          "importance_std": 0.00137
+        }
+      ],
+      "resolved_outcomes_only_accuracy": 66.8
+    },
+    "semester_1": {
+      "checkpoint": "semester_1",
+      "checkpoint_label": "Stage B: End of 1st Semester",
+      "recommended_model_key": "logistic_regression",
+      "recommended_model_name": "Logistic Regression",
+      "selection_criterion": "Highest 5-fold Stratified CV Macro-F1 (selected strictly without viewing holdout test labels)",
+      "calibration_comparison": {
+        "uncalibrated_brier": 0.1127,
+        "sigmoid_calibrated_brier": 0.1108,
+        "selected_calibration": "sigmoid"
+      },
+      "threshold_tradeoffs": [
+        {
+          "threshold": 0.2,
+          "flagged_pct": 43.5,
+          "flagged_count": 385,
+          "dropout_recall": 86.27,
+          "dropout_precision": 63.64,
+          "dropout_f1": 73.24,
+          "missed_dropouts": 39
+        },
+        {
+          "threshold": 0.25,
+          "flagged_pct": 39.66,
+          "flagged_count": 351,
+          "dropout_recall": 82.39,
+          "dropout_precision": 66.67,
+          "dropout_f1": 73.7,
+          "missed_dropouts": 50
+        },
+        {
+          "threshold": 0.3,
+          "flagged_pct": 36.72,
+          "flagged_count": 325,
+          "dropout_recall": 79.93,
+          "dropout_precision": 69.85,
+          "dropout_f1": 74.55,
+          "missed_dropouts": 57
+        },
+        {
+          "threshold": 0.35,
+          "flagged_pct": 34.58,
+          "flagged_count": 306,
+          "dropout_recall": 77.82,
+          "dropout_precision": 72.22,
+          "dropout_f1": 74.92,
+          "missed_dropouts": 63
+        },
+        {
+          "threshold": 0.4,
+          "flagged_pct": 31.3,
+          "flagged_count": 277,
+          "dropout_recall": 74.3,
+          "dropout_precision": 76.17,
+          "dropout_f1": 75.22,
+          "missed_dropouts": 73
+        },
+        {
+          "threshold": 0.45,
+          "flagged_pct": 29.15,
+          "flagged_count": 258,
+          "dropout_recall": 71.48,
+          "dropout_precision": 78.68,
+          "dropout_f1": 74.91,
+          "missed_dropouts": 81
+        },
+        {
+          "threshold": 0.5,
+          "flagged_pct": 27.68,
+          "flagged_count": 245,
+          "dropout_recall": 68.31,
+          "dropout_precision": 79.18,
+          "dropout_f1": 73.35,
+          "missed_dropouts": 90
+        },
+        {
+          "threshold": 0.55,
+          "flagged_pct": 25.76,
+          "flagged_count": 228,
+          "dropout_recall": 65.49,
+          "dropout_precision": 81.58,
+          "dropout_f1": 72.66,
+          "missed_dropouts": 98
+        },
+        {
+          "threshold": 0.6,
+          "flagged_pct": 23.39,
+          "flagged_count": 207,
+          "dropout_recall": 61.62,
+          "dropout_precision": 84.54,
+          "dropout_f1": 71.28,
+          "missed_dropouts": 109
+        },
+        {
+          "threshold": 0.65,
+          "flagged_pct": 22.6,
+          "flagged_count": 200,
+          "dropout_recall": 60.21,
+          "dropout_precision": 85.5,
+          "dropout_f1": 70.66,
+          "missed_dropouts": 113
+        }
+      ],
+      "recommended_thresholds": {
+        "moderate_risk": 0.3,
+        "high_risk": 0.5
+      },
+      "subgroup_fairness": {
+        "Gender": {
+          "Female (0)": {
+            "count": 570,
+            "actual_dropout_rate": 24.39,
+            "accuracy": 73.51,
+            "macro_f1": 67.59,
+            "dropout_recall": 61.15,
+            "dropout_precision": 74.56,
+            "dropout_fpr": 6.73
+          },
+          "Male (1)": {
+            "count": 315,
+            "actual_dropout_rate": 46.03,
+            "accuracy": 69.52,
+            "macro_f1": 66.51,
+            "dropout_recall": 73.1,
+            "dropout_precision": 84.13,
+            "dropout_fpr": 11.76
+          }
+        },
+        "Scholarship holder": {
+          "Non-Scholar (0)": {
+            "count": 680,
+            "actual_dropout_rate": 38.97,
+            "accuracy": 69.26,
+            "macro_f1": 67.42,
+            "dropout_recall": 68.3,
+            "dropout_precision": 81.9,
+            "dropout_fpr": 9.64
+          },
+          "Scholar (1)": {
+            "count": 205,
+            "actual_dropout_rate": 9.27,
+            "accuracy": 81.46,
+            "macro_f1": 58.96,
+            "dropout_recall": 52.63,
+            "dropout_precision": 52.63,
+            "dropout_fpr": 4.84
+          }
+        },
+        "International": {
+          "Domestic (0)": {
+            "count": 861,
+            "actual_dropout_rate": 31.94,
+            "accuracy": 72.24,
+            "macro_f1": 68.32,
+            "dropout_recall": 67.27,
+            "dropout_precision": 79.4,
+            "dropout_fpr": 8.19
+          },
+          "International (1)": {
+            "count": 24,
+            "actual_dropout_rate": 37.5,
+            "accuracy": 66.67,
+            "macro_f1": 58.52,
+            "dropout_recall": 66.67,
+            "dropout_precision": 85.71,
+            "dropout_fpr": 6.67
+          }
+        },
+        "Age Bracket": {
+          "Traditional (<=21)": {
+            "count": 557,
+            "actual_dropout_rate": 22.62,
+            "accuracy": 71.27,
+            "macro_f1": 65.57,
+            "dropout_recall": 57.14,
+            "dropout_precision": 74.23,
+            "dropout_fpr": 5.8
+          },
+          "Mature (>21)": {
+            "count": 328,
+            "actual_dropout_rate": 48.17,
+            "accuracy": 73.48,
+            "macro_f1": 69.62,
+            "dropout_recall": 75.32,
+            "dropout_precision": 83.22,
+            "dropout_fpr": 14.12
+          }
+        }
+      },
+      "error_analysis": {
+        "total_test_samples": 885,
+        "total_errors": 247,
+        "error_rate_pct": 27.91,
+        "confusion_transitions": [
+          {
+            "transition": "Dropout -> Enrolled",
+            "count": 68,
+            "share_of_errors_pct": 27.53
+          },
+          {
+            "transition": "Graduate -> Enrolled",
+            "count": 68,
+            "share_of_errors_pct": 27.53
+          },
+          {
+            "transition": "Enrolled -> Graduate",
+            "count": 37,
+            "share_of_errors_pct": 14.98
+          },
+          {
+            "transition": "Enrolled -> Dropout",
+            "count": 25,
+            "share_of_errors_pct": 10.12
+          },
+          {
+            "transition": "Dropout -> Graduate",
+            "count": 25,
+            "share_of_errors_pct": 10.12
+          },
+          {
+            "transition": "Graduate -> Dropout",
+            "count": 24,
+            "share_of_errors_pct": 9.72
+          }
+        ],
+        "dropout_false_negatives_count": 93,
+        "dropout_false_negative_profile": {
+          "Admission grade": {
+            "missed_dropout_mean": 127.46,
+            "detected_dropout_mean": 124.62
+          },
+          "Age at enrollment": {
+            "missed_dropout_mean": 23.28,
+            "detected_dropout_mean": 27.44
+          },
+          "Tuition fees up to date": {
+            "missed_dropout_mean": 0.97,
+            "detected_dropout_mean": 0.53
+          },
+          "Curricular units 1st sem (approved)": {
+            "missed_dropout_mean": 4.28,
+            "detected_dropout_mean": 1.63
+          }
+        }
+      },
+      "permutation_importance": [
+        {
+          "feature": "Curricular units 1st sem (approved)",
+          "importance_mean": 0.23843,
+          "importance_std": 0.01321
+        },
+        {
+          "feature": "Curricular units 1st sem (enrolled)",
+          "importance_mean": 0.06799,
+          "importance_std": 0.00813
+        },
+        {
+          "feature": "Tuition fees up to date",
+          "importance_mean": 0.04963,
+          "importance_std": 0.00436
+        },
+        {
+          "feature": "Curricular units 1st sem (evaluations)",
+          "importance_mean": 0.04423,
+          "importance_std": 0.00994
+        },
+        {
+          "feature": "Debtor",
+          "importance_mean": 0.01734,
+          "importance_std": 0.00414
+        },
+        {
+          "feature": "Age at enrollment",
+          "importance_mean": 0.01373,
+          "importance_std": 0.00529
+        },
+        {
+          "feature": "Course",
+          "importance_mean": 0.01313,
+          "importance_std": 0.00726
+        },
+        {
+          "feature": "Father's occupation",
+          "importance_mean": 0.01082,
+          "importance_std": 0.00574
+        },
+        {
+          "feature": "Curricular units 1st sem (grade)",
+          "importance_mean": 0.00955,
+          "importance_std": 0.00698
+        },
+        {
+          "feature": "Mother's occupation",
+          "importance_mean": 0.00952,
+          "importance_std": 0.00609
+        },
+        {
+          "feature": "Unemployment rate",
+          "importance_mean": 0.0094,
+          "importance_std": 0.00629
+        },
+        {
+          "feature": "Mother's qualification",
+          "importance_mean": 0.00806,
+          "importance_std": 0.00693
+        },
+        {
+          "feature": "Previous qualification",
+          "importance_mean": 0.00752,
+          "importance_std": 0.00427
+        },
+        {
+          "feature": "Daytime/evening attendance",
+          "importance_mean": 0.00554,
+          "importance_std": 0.00145
+        },
+        {
+          "feature": "Scholarship holder",
+          "importance_mean": 0.00471,
+          "importance_std": 0.00422
+        },
+        {
+          "feature": "Curricular units 1st sem (credited)",
+          "importance_mean": 0.00449,
+          "importance_std": 0.00533
+        },
+        {
+          "feature": "Father's qualification",
+          "importance_mean": 0.00432,
+          "importance_std": 0.00475
+        },
+        {
+          "feature": "Curricular units 1st sem (without evaluations)",
+          "importance_mean": 0.00427,
+          "importance_std": 0.00269
+        },
+        {
+          "feature": "Previous qualification (grade)",
+          "importance_mean": 0.0037,
+          "importance_std": 0.00136
+        },
+        {
+          "feature": "Gender",
+          "importance_mean": 0.00331,
+          "importance_std": 0.00365
+        }
+      ],
+      "resolved_outcomes_only_accuracy": 74.52
+    },
+    "semester_2": {
+      "checkpoint": "semester_2",
+      "checkpoint_label": "Stage C: End of 2nd Semester",
+      "recommended_model_key": "soft_voting_ensemble",
+      "recommended_model_name": "Soft Voting Ensemble",
+      "selection_criterion": "Highest 5-fold Stratified CV Macro-F1 (selected strictly without viewing holdout test labels)",
+      "calibration_comparison": {
+        "uncalibrated_brier": 0.0986,
+        "sigmoid_calibrated_brier": 0.0977,
+        "selected_calibration": "sigmoid"
+      },
+      "threshold_tradeoffs": [
+        {
+          "threshold": 0.2,
+          "flagged_pct": 42.15,
+          "flagged_count": 373,
+          "dropout_recall": 87.32,
+          "dropout_precision": 66.49,
+          "dropout_f1": 75.49,
+          "missed_dropouts": 36
+        },
+        {
+          "threshold": 0.25,
+          "flagged_pct": 38.42,
+          "flagged_count": 340,
+          "dropout_recall": 83.45,
+          "dropout_precision": 69.71,
+          "dropout_f1": 75.96,
+          "missed_dropouts": 47
+        },
+        {
+          "threshold": 0.3,
+          "flagged_pct": 36.27,
+          "flagged_count": 321,
+          "dropout_recall": 82.39,
+          "dropout_precision": 72.9,
+          "dropout_f1": 77.36,
+          "missed_dropouts": 50
+        },
+        {
+          "threshold": 0.35,
+          "flagged_pct": 34.46,
+          "flagged_count": 305,
+          "dropout_recall": 80.63,
+          "dropout_precision": 75.08,
+          "dropout_f1": 77.76,
+          "missed_dropouts": 55
+        },
+        {
+          "threshold": 0.4,
+          "flagged_pct": 32.09,
+          "flagged_count": 284,
+          "dropout_recall": 77.82,
+          "dropout_precision": 77.82,
+          "dropout_f1": 77.82,
+          "missed_dropouts": 63
+        },
+        {
+          "threshold": 0.45,
+          "flagged_pct": 30.17,
+          "flagged_count": 267,
+          "dropout_recall": 76.76,
+          "dropout_precision": 81.65,
+          "dropout_f1": 79.13,
+          "missed_dropouts": 66
+        },
+        {
+          "threshold": 0.5,
+          "flagged_pct": 28.14,
+          "flagged_count": 249,
+          "dropout_recall": 73.94,
+          "dropout_precision": 84.34,
+          "dropout_f1": 78.8,
+          "missed_dropouts": 74
+        },
+        {
+          "threshold": 0.55,
+          "flagged_pct": 26.33,
+          "flagged_count": 233,
+          "dropout_recall": 70.77,
+          "dropout_precision": 86.27,
+          "dropout_f1": 77.76,
+          "missed_dropouts": 83
+        },
+        {
+          "threshold": 0.6,
+          "flagged_pct": 25.2,
+          "flagged_count": 223,
+          "dropout_recall": 69.72,
+          "dropout_precision": 88.79,
+          "dropout_f1": 78.11,
+          "missed_dropouts": 86
+        },
+        {
+          "threshold": 0.65,
+          "flagged_pct": 23.84,
+          "flagged_count": 211,
+          "dropout_recall": 67.25,
+          "dropout_precision": 90.52,
+          "dropout_f1": 77.17,
+          "missed_dropouts": 93
+        }
+      ],
+      "recommended_thresholds": {
+        "moderate_risk": 0.3,
+        "high_risk": 0.5
+      },
+      "subgroup_fairness": {
+        "Gender": {
+          "Female (0)": {
+            "count": 570,
+            "actual_dropout_rate": 24.39,
+            "accuracy": 78.95,
+            "macro_f1": 72.34,
+            "dropout_recall": 75.54,
+            "dropout_precision": 77.78,
+            "dropout_fpr": 6.96
+          },
+          "Male (1)": {
+            "count": 315,
+            "actual_dropout_rate": 46.03,
+            "accuracy": 73.33,
+            "macro_f1": 68.57,
+            "dropout_recall": 73.1,
+            "dropout_precision": 86.89,
+            "dropout_fpr": 9.41
+          }
+        },
+        "Scholarship holder": {
+          "Non-Scholar (0)": {
+            "count": 680,
+            "actual_dropout_rate": 38.97,
+            "accuracy": 74.56,
+            "macro_f1": 70.73,
+            "dropout_recall": 75.47,
+            "dropout_precision": 83.33,
+            "dropout_fpr": 9.64
+          },
+          "Scholar (1)": {
+            "count": 205,
+            "actual_dropout_rate": 9.27,
+            "accuracy": 84.88,
+            "macro_f1": 65.45,
+            "dropout_recall": 57.89,
+            "dropout_precision": 64.71,
+            "dropout_fpr": 3.23
+          }
+        },
+        "International": {
+          "Domestic (0)": {
+            "count": 861,
+            "actual_dropout_rate": 31.94,
+            "accuracy": 77.12,
+            "macro_f1": 71.37,
+            "dropout_recall": 74.91,
+            "dropout_precision": 82.4,
+            "dropout_fpr": 7.51
+          },
+          "International (1)": {
+            "count": 24,
+            "actual_dropout_rate": 37.5,
+            "accuracy": 70.83,
+            "macro_f1": 68.7,
+            "dropout_recall": 55.56,
+            "dropout_precision": 71.43,
+            "dropout_fpr": 13.33
+          }
+        },
+        "Age Bracket": {
+          "Traditional (<=21)": {
+            "count": 557,
+            "actual_dropout_rate": 22.62,
+            "accuracy": 75.22,
+            "macro_f1": 68.09,
+            "dropout_recall": 61.9,
+            "dropout_precision": 77.23,
+            "dropout_fpr": 5.34
+          },
+          "Mature (>21)": {
+            "count": 328,
+            "actual_dropout_rate": 48.17,
+            "accuracy": 79.88,
+            "macro_f1": 73.69,
+            "dropout_recall": 84.18,
+            "dropout_precision": 85.26,
+            "dropout_fpr": 13.53
+          }
+        }
+      },
+      "error_analysis": {
+        "total_test_samples": 885,
+        "total_errors": 204,
+        "error_rate_pct": 23.05,
+        "confusion_transitions": [
+          {
+            "transition": "Enrolled -> Graduate",
+            "count": 44,
+            "share_of_errors_pct": 21.57
+          },
+          {
+            "transition": "Dropout -> Enrolled",
+            "count": 42,
+            "share_of_errors_pct": 20.59
+          },
+          {
+            "transition": "Graduate -> Enrolled",
+            "count": 41,
+            "share_of_errors_pct": 20.1
+          },
+          {
+            "transition": "Enrolled -> Dropout",
+            "count": 35,
+            "share_of_errors_pct": 17.16
+          },
+          {
+            "transition": "Dropout -> Graduate",
+            "count": 31,
+            "share_of_errors_pct": 15.2
+          },
+          {
+            "transition": "Graduate -> Dropout",
+            "count": 11,
+            "share_of_errors_pct": 5.39
+          }
+        ],
+        "dropout_false_negatives_count": 73,
+        "dropout_false_negative_profile": {
+          "Admission grade": {
+            "missed_dropout_mean": 127.94,
+            "detected_dropout_mean": 124.73
+          },
+          "Age at enrollment": {
+            "missed_dropout_mean": 22.41,
+            "detected_dropout_mean": 27.35
+          },
+          "Tuition fees up to date": {
+            "missed_dropout_mean": 0.99,
+            "detected_dropout_mean": 0.56
+          },
+          "Curricular units 1st sem (approved)": {
+            "missed_dropout_mean": 4.36,
+            "detected_dropout_mean": 1.85
+          },
+          "Curricular units 2nd sem (approved)": {
+            "missed_dropout_mean": 4.34,
+            "detected_dropout_mean": 1.11
+          },
+          "Curricular units 2nd sem (grade)": {
+            "missed_dropout_mean": 11.48,
+            "detected_dropout_mean": 4.29
+          }
+        }
+      },
+      "permutation_importance": [
+        {
+          "feature": "Curricular units 2nd sem (approved)",
+          "importance_mean": 0.22322,
+          "importance_std": 0.0146
+        },
+        {
+          "feature": "Curricular units 1st sem (approved)",
+          "importance_mean": 0.0826,
+          "importance_std": 0.00507
+        },
+        {
+          "feature": "Curricular units 2nd sem (enrolled)",
+          "importance_mean": 0.04297,
+          "importance_std": 0.00804
+        },
+        {
+          "feature": "Tuition fees up to date",
+          "importance_mean": 0.03429,
+          "importance_std": 0.00337
+        },
+        {
+          "feature": "Curricular units 1st sem (enrolled)",
+          "importance_mean": 0.02066,
+          "importance_std": 0.00315
+        },
+        {
+          "feature": "Gender",
+          "importance_mean": 0.00871,
+          "importance_std": 0.00275
+        },
+        {
+          "feature": "Course",
+          "importance_mean": 0.00847,
+          "importance_std": 0.00936
+        },
+        {
+          "feature": "Age at enrollment",
+          "importance_mean": 0.00737,
+          "importance_std": 0.00455
+        },
+        {
+          "feature": "GDP",
+          "importance_mean": 0.00601,
+          "importance_std": 0.00267
+        },
+        {
+          "feature": "Father's qualification",
+          "importance_mean": 0.00595,
+          "importance_std": 0.00331
+        },
+        {
+          "feature": "Curricular units 2nd sem (grade)",
+          "importance_mean": 0.00526,
+          "importance_std": 0.00406
+        },
+        {
+          "feature": "Previous qualification",
+          "importance_mean": 0.0052,
+          "importance_std": 0.00338
+        },
+        {
+          "feature": "Debtor",
+          "importance_mean": 0.0039,
+          "importance_std": 0.00504
+        },
+        {
+          "feature": "Application mode",
+          "importance_mean": 0.00285,
+          "importance_std": 0.00456
+        },
+        {
+          "feature": "Curricular units 2nd sem (evaluations)",
+          "importance_mean": 0.0025,
+          "importance_std": 0.00612
+        },
+        {
+          "feature": "Father's occupation",
+          "importance_mean": 0.00217,
+          "importance_std": 0.00572
+        },
+        {
+          "feature": "Mother's qualification",
+          "importance_mean": 0.00202,
+          "importance_std": 0.0031
+        },
+        {
+          "feature": "Mother's occupation",
+          "importance_mean": 0.00191,
+          "importance_std": 0.00382
+        },
+        {
+          "feature": "Curricular units 2nd sem (without evaluations)",
+          "importance_mean": 0.00164,
+          "importance_std": 0.00075
+        },
+        {
+          "feature": "Curricular units 1st sem (evaluations)",
+          "importance_mean": 0.00144,
+          "importance_std": 0.00552
+        }
+      ],
+      "resolved_outcomes_only_accuracy": 82.78
+    }
+  },
+  "dataset_sha256": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
+  "sklearn_version": "1.6.1",
+  "generated_at": "2026-11-26T17:07:53.121914+00:00"
+}

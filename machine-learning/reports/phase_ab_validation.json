@@ -1,0 +1,56 @@
+{
+  "phase_a_binary_target_validation": {
+    "dropout_vs_non_dropout_all": {
+      "train_size": 3539,
+      "test_size": 885,
+      "roc_auc": 0.9162,
+      "pr_auc": 0.8809,
+      "brier_score": 0.0971,
+      "ece": 0.02468,
+      "f1_at_050": 79.47
+    },
+    "resolved_dropout_vs_graduate_only": {
+      "train_size": 2904,
+      "test_size": 726,
+      "roc_auc": 0.9521,
+      "pr_auc": 0.9503,
+      "brier_score": 0.0714,
+      "ece": 0.03597,
+      "f1_at_050": 87.41,
+      "caveat": "Excludes 17.95% censored Enrolled records; therefore serves as diagnostic upper bound while production binary estimator trains on full cohort."
+    }
+  },
+  "phase_b_admission_cv_experiment": {
+    "baseline_v2_rf": {
+      "cv_accuracy": 63.29,
+      "cv_macro_f1": 58.62,
+      "cv_macro_f1_std": 1.46
+    },
+    "candidate_target_encoded_voting": {
+      "cv_accuracy": 62.33,
+      "cv_macro_f1": 57.94,
+      "cv_macro_f1_std": 1.72
+    },
+    "delta_cv_macro_f1": -0.68,
+    "adoption_threshold_pct": 0.75,
+    "decision": "RETAIN_EXISTING_V2"
+  },
+  "phase_b_calibration_cv_comparison": {
+    "train_oof_uncalibrated": {
+      "brier": 0.0908,
+      "ece": 0.01259
+    },
+    "train_oof_sigmoid": {
+      "brier": 0.0914,
+      "ece": 0.01278
+    },
+    "train_oof_isotonic": {
+      "brier": 0.0916,
+      "ece": 0.00725
+    }
+  },
+  "enrolled_class_diagnosis": {
+    "enrolled_share_pct": 17.95,
+    "root_cause": "Enrolled students represent ongoing mid-degree trajectories whose final Dropout/Graduate resolution has not occurred, creating intrinsic boundary overlap with both terminal classes."
+  }
+}

@@ -1,0 +1,29 @@
+# Portable Linux Backend Container with Headless OpenJDK 17 for genuine Weka KStar
+FROM python:3.13-slim
+
+WORKDIR /app
+
+# Install portable OpenJDK 17 JRE headless for Weka KStar execution
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    openjdk-17-jre-headless \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt gunicorn==23.0.0
+
+COPY backend/ backend/
+COPY dataset/ dataset/
+COPY machine-learning/ machine-learning/
+
+ENV PYTHONUNBUFFERED=1 \
+    FLASK_ENV=production \
+    DEBUG=False \
+    PORT=5000
+
+EXPOSE 5000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+  CMD curl -f http://localhost:5000/api/health || exit 1
+
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--threads", "4", "--timeout", "120", "backend.app:app"]

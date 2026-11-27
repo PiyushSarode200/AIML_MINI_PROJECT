@@ -1,0 +1,10 @@
+.git/
+frontend/node_modules/
+frontend/dist/
+backend/lib/jre/
+backend/instance/*.db*
+**/__pycache__/
+*.pyc
+.env
+dataset/uploads/*.csv
+dataset/arff/query*.arff

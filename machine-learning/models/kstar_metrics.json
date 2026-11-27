@@ -1,0 +1,414 @@
+{
+  "model_key": "kstar",
+  "model_name": "K-Star (K*)",
+  "algorithm": "weka.classifiers.lazy.KStar (-B 20 -M a)",
+  "distance_metric": "Entropy-based transformation distance",
+  "train_test_split": "Stratified 80:20 Split (seed=42)",
+  "total_test_instances": 885,
+  "correctly_classified": 577,
+  "accuracy": 65.2,
+  "balanced_accuracy": 56.33,
+  "error_rate": 34.8,
+  "macro_precision": 59.27,
+  "macro_recall": 56.33,
+  "macro_f1": 56.97,
+  "kappa": 0.4114,
+  "mae": 0.2387,
+  "rmse": 0.4455,
+  "classes": [
+    "Dropout",
+    "Enrolled",
+    "Graduate"
+  ],
+  "per_class": [
+    {
+      "class_name": "Dropout",
+      "precision": 71.6,
+      "recall": 52.5,
+      "f1_score": 60.6,
+      "mcc": 0.47,
+      "roc_auc": 0.813,
+      "pr_auc": 0.706,
+      "support": 284
+    },
+    {
+      "class_name": "Enrolled",
+      "precision": 36.3,
+      "recall": 30.8,
+      "f1_score": 33.3,
+      "mcc": 0.203,
+      "roc_auc": 0.691,
+      "pr_auc": 0.33,
+      "support": 159
+    },
+    {
+      "class_name": "Graduate",
+      "precision": 69.9,
+      "recall": 85.7,
+      "f1_score": 77.0,
+      "mcc": 0.502,
+      "roc_auc": 0.829,
+      "pr_auc": 0.812,
+      "support": 442
+    }
+  ],
+  "detailed_class_metrics": [
+    {
+      "class_name": "Dropout",
+      "precision": 0.716,
+      "recall": 0.525,
+      "f1_score": 0.606,
+      "roc_area": 0.813,
+      "pr_area": 0.706
+    },
+    {
+      "class_name": "Enrolled",
+      "precision": 0.363,
+      "recall": 0.308,
+      "f1_score": 0.333,
+      "roc_area": 0.691,
+      "pr_area": 0.33
+    },
+    {
+      "class_name": "Graduate",
+      "precision": 0.699,
+      "recall": 0.857,
+      "f1_score": 0.77,
+      "roc_area": 0.829,
+      "pr_area": 0.812
+    }
+  ],
+  "confusion_matrix": [
+    [
+      149,
+      46,
+      89
+    ],
+    [
+      36,
+      49,
+      74
+    ],
+    [
+      23,
+      40,
+      379
+    ]
+  ],
+  "checkpoint": "semester_2",
+  "train_eval_duration_sec": 10.93,
+  "model_path": "machine-learning/models/kstar/kstar_semester_2.model",
+  "artifact_size_kb": 1132.5,
+  "artifact_sha256": "8c58edaac1919f985d327560d1bf9d91948df6b8789e9c57da254fa2f84eb08b",
+  "checkpoints": {
+    "admission": {
+      "model_key": "kstar",
+      "model_name": "K-Star (K*)",
+      "algorithm": "weka.classifiers.lazy.KStar (-B 20 -M a)",
+      "distance_metric": "Entropy-based transformation distance",
+      "train_test_split": "Stratified 80:20 Split (seed=42)",
+      "total_test_instances": 885,
+      "correctly_classified": 454,
+      "accuracy": 51.3,
+      "balanced_accuracy": 44.27,
+      "error_rate": 48.7,
+      "macro_precision": 45.4,
+      "macro_recall": 44.27,
+      "macro_f1": 44.53,
+      "kappa": 0.1878,
+      "mae": 0.3434,
+      "rmse": 0.5038,
+      "classes": [
+        "Dropout",
+        "Enrolled",
+        "Graduate"
+      ],
+      "per_class": [
+        {
+          "class_name": "Dropout",
+          "precision": 52.2,
+          "recall": 41.5,
+          "f1_score": 46.3,
+          "mcc": 0.252,
+          "roc_auc": 0.678,
+          "pr_auc": 0.48,
+          "support": 284
+        },
+        {
+          "class_name": "Enrolled",
+          "precision": 25.7,
+          "recall": 23.9,
+          "f1_score": 24.8,
+          "mcc": 0.09,
+          "roc_auc": 0.573,
+          "pr_auc": 0.245,
+          "support": 159
+        },
+        {
+          "class_name": "Graduate",
+          "precision": 58.3,
+          "recall": 67.4,
+          "f1_score": 62.5,
+          "mcc": 0.196,
+          "roc_auc": 0.638,
+          "pr_auc": 0.626,
+          "support": 442
+        }
+      ],
+      "detailed_class_metrics": [
+        {
+          "class_name": "Dropout",
+          "precision": 0.522,
+          "recall": 0.415,
+          "f1_score": 0.463,
+          "roc_area": 0.678,
+          "pr_area": 0.48
+        },
+        {
+          "class_name": "Enrolled",
+          "precision": 0.257,
+          "recall": 0.239,
+          "f1_score": 0.248,
+          "roc_area": 0.573,
+          "pr_area": 0.245
+        },
+        {
+          "class_name": "Graduate",
+          "precision": 0.583,
+          "recall": 0.674,
+          "f1_score": 0.625,
+          "roc_area": 0.638,
+          "pr_area": 0.626
+        }
+      ],
+      "confusion_matrix": [
+        [
+          118,
+          34,
+          132
+        ],
+        [
+          40,
+          38,
+          81
+        ],
+        [
+          68,
+          76,
+          298
+        ]
+      ],
+      "checkpoint": "admission",
+      "train_eval_duration_sec": 6.77,
+      "model_path": "machine-learning/models/kstar/kstar_admission.model",
+      "artifact_size_kb": 799.79,
+      "artifact_sha256": "de725feeb272e3aef908029f0562988b7dd5db94b2fc55afbad6b1e90b91bd62"
+    },
+    "semester_1": {
+      "model_key": "kstar",
+      "model_name": "K-Star (K*)",
+      "algorithm": "weka.classifiers.lazy.KStar (-B 20 -M a)",
+      "distance_metric": "Entropy-based transformation distance",
+      "train_test_split": "Stratified 80:20 Split (seed=42)",
+      "total_test_instances": 885,
+      "correctly_classified": 545,
+      "accuracy": 61.58,
+      "balanced_accuracy": 53.3,
+      "error_rate": 38.42,
+      "macro_precision": 55.6,
+      "macro_recall": 53.3,
+      "macro_f1": 53.73,
+      "kappa": 0.3556,
+      "mae": 0.2716,
+      "rmse": 0.4636,
+      "classes": [
+        "Dropout",
+        "Enrolled",
+        "Graduate"
+      ],
+      "per_class": [
+        {
+          "class_name": "Dropout",
+          "precision": 67.6,
+          "recall": 49.3,
+          "f1_score": 57.0,
+          "mcc": 0.421,
+          "roc_auc": 0.778,
+          "pr_auc": 0.64,
+          "support": 284
+        },
+        {
+          "class_name": "Enrolled",
+          "precision": 31.5,
+          "recall": 29.6,
+          "f1_score": 30.5,
+          "mcc": 0.159,
+          "roc_auc": 0.633,
+          "pr_auc": 0.284,
+          "support": 159
+        },
+        {
+          "class_name": "Graduate",
+          "precision": 67.7,
+          "recall": 81.0,
+          "f1_score": 73.7,
+          "mcc": 0.432,
+          "roc_auc": 0.769,
+          "pr_auc": 0.745,
+          "support": 442
+        }
+      ],
+      "detailed_class_metrics": [
+        {
+          "class_name": "Dropout",
+          "precision": 0.676,
+          "recall": 0.493,
+          "f1_score": 0.57,
+          "roc_area": 0.778,
+          "pr_area": 0.64
+        },
+        {
+          "class_name": "Enrolled",
+          "precision": 0.315,
+          "recall": 0.296,
+          "f1_score": 0.305,
+          "roc_area": 0.633,
+          "pr_area": 0.284
+        },
+        {
+          "class_name": "Graduate",
+          "precision": 0.677,
+          "recall": 0.81,
+          "f1_score": 0.737,
+          "roc_area": 0.769,
+          "pr_area": 0.745
+        }
+      ],
+      "confusion_matrix": [
+        [
+          140,
+          47,
+          97
+        ],
+        [
+          38,
+          47,
+          74
+        ],
+        [
+          29,
+          55,
+          358
+        ]
+      ],
+      "checkpoint": "semester_1",
+      "train_eval_duration_sec": 9.42,
+      "model_path": "machine-learning/models/kstar/kstar_semester_1.model",
+      "artifact_size_kb": 966.15,
+      "artifact_sha256": "7824d2f8e7e77e577140af8b891942077262dad4454255bd3f1a5def8a6cff2d"
+    },
+    "semester_2": {
+      "model_key": "kstar",
+      "model_name": "K-Star (K*)",
+      "algorithm": "weka.classifiers.lazy.KStar (-B 20 -M a)",
+      "distance_metric": "Entropy-based transformation distance",
+      "train_test_split": "Stratified 80:20 Split (seed=42)",
+      "total_test_instances": 885,
+      "correctly_classified": 577,
+      "accuracy": 65.2,
+      "balanced_accuracy": 56.33,
+      "error_rate": 34.8,
+      "macro_precision": 59.27,
+      "macro_recall": 56.33,
+      "macro_f1": 56.97,
+      "kappa": 0.4114,
+      "mae": 0.2387,
+      "rmse": 0.4455,
+      "classes": [
+        "Dropout",
+        "Enrolled",
+        "Graduate"
+      ],
+      "per_class": [
+        {
+          "class_name": "Dropout",
+          "precision": 71.6,
+          "recall": 52.5,
+          "f1_score": 60.6,
+          "mcc": 0.47,
+          "roc_auc": 0.813,
+          "pr_auc": 0.706,
+          "support": 284
+        },
+        {
+          "class_name": "Enrolled",
+          "precision": 36.3,
+          "recall": 30.8,
+          "f1_score": 33.3,
+          "mcc": 0.203,
+          "roc_auc": 0.691,
+          "pr_auc": 0.33,
+          "support": 159
+        },
+        {
+          "class_name": "Graduate",
+          "precision": 69.9,
+          "recall": 85.7,
+          "f1_score": 77.0,
+          "mcc": 0.502,
+          "roc_auc": 0.829,
+          "pr_auc": 0.812,
+          "support": 442
+        }
+      ],
+      "detailed_class_metrics": [
+        {
+          "class_name": "Dropout",
+          "precision": 0.716,
+          "recall": 0.525,
+          "f1_score": 0.606,
+          "roc_area": 0.813,
+          "pr_area": 0.706
+        },
+        {
+          "class_name": "Enrolled",
+          "precision": 0.363,
+          "recall": 0.308,
+          "f1_score": 0.333,
+          "roc_area": 0.691,
+          "pr_area": 0.33
+        },
+        {
+          "class_name": "Graduate",
+          "precision": 0.699,
+          "recall": 0.857,
+          "f1_score": 0.77,
+          "roc_area": 0.829,
+          "pr_area": 0.812
+        }
+      ],
+      "confusion_matrix": [
+        [
+          149,
+          46,
+          89
+        ],
+        [
+          36,
+          49,
+          74
+        ],
+        [
+          23,
+          40,
+          379
+        ]
+      ],
+      "checkpoint": "semester_2",
+      "train_eval_duration_sec": 10.93,
+      "model_path": "machine-learning/models/kstar/kstar_semester_2.model",
+      "artifact_size_kb": 1132.5,
+      "artifact_sha256": "8c58edaac1919f985d327560d1bf9d91948df6b8789e9c57da254fa2f84eb08b"
+    }
+  }
+}

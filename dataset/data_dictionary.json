@@ -1,0 +1,403 @@
+{
+  "dataset_name": "Predict Students' Dropout and Academic Success",
+  "origin": "UCI Machine Learning Repository (Dataset ID 697; Realinho et al., 2022)",
+  "license": "CC BY 4.0",
+  "dataset_sha256": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
+  "total_records": 4424,
+  "total_features": 36,
+  "target_column": "Target",
+  "target_classes": [
+    "Dropout",
+    "Enrolled",
+    "Graduate"
+  ],
+  "features": [
+    {
+      "name": "Marital status",
+      "type": "nominal",
+      "category": "demographic",
+      "checkpoint": "admission",
+      "sensitive": true,
+      "min": 1,
+      "max": 6,
+      "description": "Student marital status code (1=Single, 2=Married, 3=Widower, 4=Divorced, 5=Facto Union, 6=Separated).",
+      "code_labels": {
+        "1": "Single",
+        "2": "Married",
+        "3": "Widower",
+        "4": "Divorced",
+        "5": "Facto Union",
+        "6": "Separated"
+      }
+    },
+    {
+      "name": "Application mode",
+      "type": "nominal",
+      "category": "academic",
+      "checkpoint": "admission",
+      "sensitive": false,
+      "min": 1,
+      "max": 57,
+      "description": "Admission application pathway/regime code (general contingent, transfer, over-23, international, etc.)."
+    },
+    {
+      "name": "Application order",
+      "type": "ordinal",
+      "category": "academic",
+      "checkpoint": "admission",
+      "sensitive": false,
+      "min": 0,
+      "max": 9,
+      "description": "Preference ranking of the chosen degree program during application (0=first/special, 1=1st choice up to 9)."
+    },
+    {
+      "name": "Course",
+      "type": "nominal",
+      "category": "academic",
+      "checkpoint": "admission",
+      "sensitive": false,
+      "min": 33,
+      "max": 9991,
+      "description": "Degree program code enrolled by the student.",
+      "code_labels": {
+        "33": "Biofuel Production Technologies",
+        "171": "Animation and Multimedia Design",
+        "8014": "Social Service (Evening)",
+        "9003": "Agronomy",
+        "9070": "Communication Design",
+        "9085": "Veterinary Nursing",
+        "9119": "Informatics Engineering",
+        "9130": "Equiniculture",
+        "9147": "Management",
+        "9238": "Social Service",
+        "9254": "Tourism",
+        "9500": "Nursing",
+        "9556": "Oral Hygiene",
+        "9670": "Advertising & Marketing Management",
+        "9773": "Journalism & Communication",
+        "9853": "Basic Education",
+        "9991": "Management (Evening)"
+      }
+    },
+    {
+      "name": "Daytime/evening attendance",
+      "type": "binary",
+      "category": "academic",
+      "checkpoint": "admission",
+      "sensitive": false,
+      "min": 0,
+      "max": 1,
+      "description": "Class schedule shift (1=Daytime, 0=Evening)."
+    },
+    {
+      "name": "Previous qualification",
+      "type": "nominal",
+      "category": "academic",
+      "checkpoint": "admission",
+      "sensitive": false,
+      "min": 1,
+      "max": 43,
+      "description": "Prior educational credential type before higher education enrollment."
+    },
+    {
+      "name": "Previous qualification (grade)",
+      "type": "numeric",
+      "category": "academic",
+      "checkpoint": "admission",
+      "sensitive": false,
+      "min": 0.0,
+      "max": 200.0,
+      "description": "Grade from previous qualification on 0-200 scale."
+    },
+    {
+      "name": "Nacionality",
+      "type": "nominal",
+      "category": "demographic",
+      "checkpoint": "admission",
+      "sensitive": true,
+      "min": 1,
+      "max": 109,
+      "description": "Country of citizenship code (UCI spelling preserved for schema compatibility)."
+    },
+    {
+      "name": "Mother's qualification",
+      "type": "nominal",
+      "category": "socio_economic",
+      "checkpoint": "admission",
+      "sensitive": true,
+      "min": 1,
+      "max": 44,
+      "description": "Highest educational attainment code of the student's mother."
+    },
+    {
+      "name": "Father's qualification",
+      "type": "nominal",
+      "category": "socio_economic",
+      "checkpoint": "admission",
+      "sensitive": true,
+      "min": 1,
+      "max": 44,
+      "description": "Highest educational attainment code of the student's father."
+    },
+    {
+      "name": "Mother's occupation",
+      "type": "nominal",
+      "category": "socio_economic",
+      "checkpoint": "admission",
+      "sensitive": true,
+      "min": 0,
+      "max": 195,
+      "description": "Occupational classification code of the student's mother."
+    },
+    {
+      "name": "Father's occupation",
+      "type": "nominal",
+      "category": "socio_economic",
+      "checkpoint": "admission",
+      "sensitive": true,
+      "min": 0,
+      "max": 195,
+      "description": "Occupational classification code of the student's father."
+    },
+    {
+      "name": "Admission grade",
+      "type": "numeric",
+      "category": "academic",
+      "checkpoint": "admission",
+      "sensitive": false,
+      "min": 0.0,
+      "max": 200.0,
+      "description": "University entrance admission score on 0-200 scale."
+    },
+    {
+      "name": "Displaced",
+      "type": "binary",
+      "category": "demographic",
+      "checkpoint": "admission",
+      "sensitive": false,
+      "min": 0,
+      "max": 1,
+      "description": "Indicates whether student relocated from home district to attend university (1=Yes, 0=No)."
+    },
+    {
+      "name": "Educational special needs",
+      "type": "binary",
+      "category": "demographic",
+      "checkpoint": "admission",
+      "sensitive": true,
+      "min": 0,
+      "max": 1,
+      "description": "Registered special educational support need (1=Yes, 0=No)."
+    },
+    {
+      "name": "Debtor",
+      "type": "binary",
+      "category": "financial",
+      "checkpoint": "admission",
+      "sensitive": false,
+      "min": 0,
+      "max": 1,
+      "description": "Institutional debt indicator (1=Debtor, 0=No debt). Note: recorded in institutional registry; may update across terms."
+    },
+    {
+      "name": "Tuition fees up to date",
+      "type": "binary",
+      "category": "financial",
+      "checkpoint": "admission",
+      "sensitive": false,
+      "min": 0,
+      "max": 1,
+      "description": "Tuition payment standing (1=Up to date, 0=Overdue). Note: reflects standing at latest administrative record."
+    },
+    {
+      "name": "Gender",
+      "type": "binary",
+      "category": "demographic",
+      "checkpoint": "admission",
+      "sensitive": true,
+      "min": 0,
+      "max": 1,
+      "description": "Recorded sex (1=Male, 0=Female)."
+    },
+    {
+      "name": "Scholarship holder",
+      "type": "binary",
+      "category": "financial",
+      "checkpoint": "admission",
+      "sensitive": false,
+      "min": 0,
+      "max": 1,
+      "description": "Institutional or government scholarship status (1=Yes, 0=No)."
+    },
+    {
+      "name": "Age at enrollment",
+      "type": "numeric",
+      "category": "demographic",
+      "checkpoint": "admission",
+      "sensitive": true,
+      "min": 15,
+      "max": 90,
+      "description": "Chronological age at initial enrollment in years."
+    },
+    {
+      "name": "International",
+      "type": "binary",
+      "category": "demographic",
+      "checkpoint": "admission",
+      "sensitive": true,
+      "min": 0,
+      "max": 1,
+      "description": "International student status (1=Yes, 0=No)."
+    },
+    {
+      "name": "Curricular units 1st sem (credited)",
+      "type": "numeric",
+      "category": "academic",
+      "checkpoint": "semester_1",
+      "sensitive": false,
+      "min": 0,
+      "max": 35,
+      "description": "1st semester curricular units credited from prior studies."
+    },
+    {
+      "name": "Curricular units 1st sem (enrolled)",
+      "type": "numeric",
+      "category": "academic",
+      "checkpoint": "semester_1",
+      "sensitive": false,
+      "min": 0,
+      "max": 35,
+      "description": "Number of curricular units enrolled in 1st semester."
+    },
+    {
+      "name": "Curricular units 1st sem (evaluations)",
+      "type": "numeric",
+      "category": "academic",
+      "checkpoint": "semester_1",
+      "sensitive": false,
+      "min": 0,
+      "max": 60,
+      "description": "Number of evaluation attempts in 1st semester."
+    },
+    {
+      "name": "Curricular units 1st sem (approved)",
+      "type": "numeric",
+      "category": "academic",
+      "checkpoint": "semester_1",
+      "sensitive": false,
+      "min": 0,
+      "max": 35,
+      "description": "Number of curricular units passed/approved in 1st semester."
+    },
+    {
+      "name": "Curricular units 1st sem (grade)",
+      "type": "numeric",
+      "category": "academic",
+      "checkpoint": "semester_1",
+      "sensitive": false,
+      "min": 0.0,
+      "max": 20.0,
+      "description": "Average grade across 1st semester approved/evaluated units on 0-20 scale."
+    },
+    {
+      "name": "Curricular units 1st sem (without evaluations)",
+      "type": "numeric",
+      "category": "academic",
+      "checkpoint": "semester_1",
+      "sensitive": false,
+      "min": 0,
+      "max": 35,
+      "description": "Number of 1st semester units enrolled without evaluation attempts."
+    },
+    {
+      "name": "Curricular units 2nd sem (credited)",
+      "type": "numeric",
+      "category": "academic",
+      "checkpoint": "semester_2",
+      "sensitive": false,
+      "min": 0,
+      "max": 35,
+      "description": "2nd semester curricular units credited from prior studies."
+    },
+    {
+      "name": "Curricular units 2nd sem (enrolled)",
+      "type": "numeric",
+      "category": "academic",
+      "checkpoint": "semester_2",
+      "sensitive": false,
+      "min": 0,
+      "max": 35,
+      "description": "Number of curricular units enrolled in 2nd semester."
+    },
+    {
+      "name": "Curricular units 2nd sem (evaluations)",
+      "type": "numeric",
+      "category": "academic",
+      "checkpoint": "semester_2",
+      "sensitive": false,
+      "min": 0,
+      "max": 60,
+      "description": "Number of evaluation attempts in 2nd semester."
+    },
+    {
+      "name": "Curricular units 2nd sem (approved)",
+      "type": "numeric",
+      "category": "academic",
+      "checkpoint": "semester_2",
+      "sensitive": false,
+      "min": 0,
+      "max": 35,
+      "description": "Number of curricular units passed/approved in 2nd semester."
+    },
+    {
+      "name": "Curricular units 2nd sem (grade)",
+      "type": "numeric",
+      "category": "academic",
+      "checkpoint": "semester_2",
+      "sensitive": false,
+      "min": 0.0,
+      "max": 20.0,
+      "description": "Average grade across 2nd semester approved/evaluated units on 0-20 scale."
+    },
+    {
+      "name": "Curricular units 2nd sem (without evaluations)",
+      "type": "numeric",
+      "category": "academic",
+      "checkpoint": "semester_2",
+      "sensitive": false,
+      "min": 0,
+      "max": 35,
+      "description": "Number of 2nd semester units enrolled without evaluation attempts."
+    },
+    {
+      "name": "Unemployment rate",
+      "type": "numeric",
+      "category": "macro_economic",
+      "checkpoint": "admission",
+      "sensitive": false,
+      "min": 0.0,
+      "max": 50.0,
+      "description": "Regional unemployment percentage (%) at enrollment period."
+    },
+    {
+      "name": "Inflation rate",
+      "type": "numeric",
+      "category": "macro_economic",
+      "checkpoint": "admission",
+      "sensitive": false,
+      "min": -10.0,
+      "max": 50.0,
+      "description": "National inflation rate (%) at enrollment period."
+    },
+    {
+      "name": "GDP",
+      "type": "numeric",
+      "category": "macro_economic",
+      "checkpoint": "admission",
+      "sensitive": false,
+      "min": -20.0,
+      "max": 20.0,
+      "description": "Annual Gross Domestic Product growth rate (%) at enrollment period."
+    }
+  ]
+}

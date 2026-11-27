@@ -1,0 +1,38 @@
+name: Student Success Intelligence CI
+
+on:
+  push:
+    branches: [ main, feat/* ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Run Backend & ML Verification Suite
+        run: pytest -v backend/tests backend/test_backend.py
+
+  frontend-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Frontend dependencies
+        run: npm --prefix frontend ci
+      - name: Run Oxlint
+        run: npm --prefix frontend run lint
+      - name: Build Production Bundle
+        run: npm --prefix frontend run build
